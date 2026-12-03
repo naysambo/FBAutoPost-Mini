@@ -23,21 +23,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.7'
+
       - name: Check Android SDK
         run: |
           echo "Android SDK: $ANDROID_HOME"
           ls "$ANDROID_HOME/platforms"
-          ls "$ANDROID_HOME/build-tools"
-
-      - name: Grant Gradle permission
-        run: chmod +x gradlew
 
       - name: Build APK
-        run: ./gradlew assembleDebug --stacktrace --no-daemon
+        working-directory: ReelsAutoPoster
+        run: gradle :app:assembleDebug --stacktrace --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
           name: FBAutoPoster-apk
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: ReelsAutoPoster/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
