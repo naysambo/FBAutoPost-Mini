@@ -1,5 +1,5 @@
 
-name: Build FBAutoPoster-Mini APK
+name: Build FBAutoPoster APK
 
 on:
   workflow_dispatch:
